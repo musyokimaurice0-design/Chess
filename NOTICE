@@ -1,12 +1,28 @@
 Tactix Chess Engine (Tactix Artist 3.0)
-Copyright (c) 2026 Tactix Engine Project (musyokimaurice0-design)
+Copyright (C) 2026 Tactix Engine Project (musyokimaurice0-design)
 
-This project is an independent C++17 implementation of a tactical,
-sacrifice-oriented UCI chess engine.
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-- Core source code, tests, scripts, tactix_v2.txw, and tactix_v2.nnue were
-  created specifically for the Tactix Engine Project.
-- No source code, headers, or NNUE weights from Stockfish, Ethereal, Berserk,
-  or other GPL-licensed chess engines are copied into this project.
-- Common techniques implemented here (bitboards, alpha-beta/PVS, TT, NMP, LMR,
-  SEE, tapered evaluation) are standard published computer-chess algorithms.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+Authorship & Independence Statement:
+- Core engine source code (`src/`), automated tests (`tests/`), helper scripts
+  (`scripts/`), binary parameter file (`tactix_v2.txw`), and compact starter
+  neural-network file (`tactix_v2.nnue`) were developed specifically for the
+  Tactix Engine Project.
+- No source code, headers, or neural-network weights from Stockfish, Ethereal,
+  Berserk, or any other third-party chess engine are copied into this project.
+- General chess-engine techniques implemented here (bitboards, alpha-beta /
+  Principal Variation Search, transposition tables, null-move pruning, late
+  move reductions, static exchange evaluation, and tapered evaluation) are
+  widely published classical algorithms in computer chess literature.
+
+See LICENSE for the full GNU GPL v3.0 text, PROVENANCE.md for asset hashes
+and deterministic initialization records, and THIRD-PARTY-NOTICES.md for
+external build and test tools.
