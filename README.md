@@ -25,7 +25,7 @@
 | Tactix Artist 3.0 vs `SF_2600` (2 games) | `30s + 0.5s` | **2.0 / 2** |
 | Tactix Artist 3.0 vs `SF_2800` (2 games) | `30s + 0.5s` | **1.5 / 2** |
 
-> *Ratings are internal `cutechess-cli` estimates measured against Stockfish's `UCI_LimitStrength` scale, not official CCRL or FIDE ratings.*
+> *Ratings are internal `cutechess-cli` estimates measured against Stockfish's `UCI_LimitStrength` scale, not official CCRL or FIDE ratings.SF=Stockfish*
 
 ---
 
