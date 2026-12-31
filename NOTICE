@@ -1,0 +1,12 @@
+Tactix Chess Engine (Tactix Artist 3.0)
+Copyright (c) 2026 Tactix Engine Project (musyokimaurice0-design)
+
+This project is an independent C++17 implementation of a tactical,
+sacrifice-oriented UCI chess engine.
+
+- Core source code, tests, scripts, tactix_v2.txw, and tactix_v2.nnue were
+  created specifically for the Tactix Engine Project.
+- No source code, headers, or NNUE weights from Stockfish, Ethereal, Berserk,
+  or other GPL-licensed chess engines are copied into this project.
+- Common techniques implemented here (bitboards, alpha-beta/PVS, TT, NMP, LMR,
+  SEE, tapered evaluation) are standard published computer-chess algorithms.
