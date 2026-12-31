@@ -1,0 +1,41 @@
+# Portable Mobile Makefile for Tactix Artist 3.0 (Android NDK / Termux / Linux ARM)
+# Usage:
+#   Termux: make -f Makefile.mobile CXX=clang++ TARGET=tactix-artist
+#   NDK:    make -f Makefile.mobile CXX=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++ \
+#           EXTRA_CXXFLAGS="-march=armv8-a -fPIE -DNDEBUG" EXTRA_LDFLAGS="-pie -static-libstdc++" \
+#           TARGET=tactix-artist-arm64
+
+CXX ?= clang++
+TARGET ?= tactix-artist
+EXTRA_CXXFLAGS ?=
+EXTRA_LDFLAGS ?=
+
+CXXFLAGS := -std=c++17 -O3 -Wall -Wextra -Wno-unused-parameter -Isrc $(EXTRA_CXXFLAGS)
+LDFLAGS := -pthread $(EXTRA_LDFLAGS)
+
+ENGINE_SRCS := src/bitboard.cpp \
+               src/zobrist.cpp \
+               src/board.cpp \
+               src/movegen.cpp \
+               src/personality.cpp \
+               src/endgame.cpp \
+               src/evaluate.cpp \
+               src/transposition.cpp \
+               src/tactical.cpp \
+               src/sacrifice.cpp \
+               src/search.cpp \
+               src/weights.cpp \
+               src/nnue.cpp \
+               src/intelligence.cpp \
+               src/uci.cpp \
+               src/main.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(ENGINE_SRCS)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+
+clean:
+	rm -f $(TARGET)
+
+.PHONY: all clean
