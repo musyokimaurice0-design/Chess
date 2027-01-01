@@ -1,58 +1,68 @@
-# Tactix Chess Engine
+# Tactix Chess Engine (Artist 3.0)
 
-**Tactix Artist 3.0** is an open-source C++17 UCI chess engine built for **creative, aggressive, and tactical chess**. Instead of always playing the safest computer move, Tactix looks for sound sacrifices, sharp openings, and justified underpromotions—while still rejecting blunders and never dropping forced mates.
+[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-00599C.svg)](https://isocpp.org/)
+[![Protocol: UCI](https://img.shields.io/badge/Protocol-UCI-4CAF50.svg)](https://www.w3.org/TR/uci/)
+[![Platform: Linux | Android](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-lightgrey.svg)](tactix_mobile/MOBILE_DROIDFISH_SETUP.md)
 
-[[https://img.shields.io/badge/License-GPLv3-blue.svg]](LICENSE)
-[[https://img.shields.io/badge/Language-C%2B%2B17-00599C.svg]](tactix_artist_v3_bundle/)
-[[https://img.shields.io/badge/Protocol-UCI-4CAF50.svg]](#default-uci-options)
-[[https://img.shields.io/badge/Platform-Linux%20%7C%20Android-lightgrey.svg]](#how-to-use-it)
+**Pure handcrafted evaluation. Bold, human-feeling chess.**
+
+Tactix Artist 3.0 is an open-source C++17 chess engine built with **100% handcrafted evaluation rules**—no neural-network guesswork driving its taste. Instead of always picking the quietest "safe" move, it looks for sound sacrifices, sharp openings (`e4`, `d4`, `c4`, `f4`), and useful underpromotions (`=N`, `=R`, `=B`), while still rejecting blunders and never dropping forced mates.
 
 ---
 
-## Highlights
+## Why Tactix Stands Out
 
-- **Creative Artist Mode 3.0:** Internally evaluates the top 4 root moves even at `MultiPV=1`, favoring sound sacrifices, quiet brilliance, sharp openings (`1. e4`, `1. d4`, `1. c4`, `1. f4`), and justified underpromotions (`=N`, `=R`, `=B`) within your `Creativity Window`.
-- **Blunder-Safe Sacrifices:** Built-in Sacrifice Intelligence classifies tactical sacrifices and rejects objectively losing (`BLUNDER` / `DUBIOUS`) ideas.
-- **8 Playing Personalities:** Switch between distinct styles from `Universal` and `Aggressive Attacker` to `Brilliant Sacrificer`, `Tactical Trickster`, `Chaos Mode`, and more.
-- **Modern Classical Search:** Bitboards, tapered evaluation, transposition table, Principal Variation Search (PVS), null-move pruning (NMP), late move reductions (LMR), and Multi-PV (1–10).
-- **Mobile Friendly:** Lightweight defaults (`Hash=64`, `Threads=1`) and ready-to-use build scripts for **Android (DroidFish)** via Android NDK or Termux.
+* **Pure Handcrafted Evaluation:** Every positional judgment comes from explicit chess rules and tapered scoring—no big black-box model required.
+* **Creative Artist Mode 3.0:** Checks the top 4 root moves internally (even at MultiPV = 1) to reward sound sacrifices and quiet brilliance inside your Creativity Window.
+* **Blunder-Safe Sacrifices:** Built-in Sacrifice Intelligence filters out objectively bad (`BLUNDER` / `DUBIOUS`) ideas.
+* **8 Playing Personalities:** Switch styles on the fly—including Universal, Aggressive Attacker, Brilliant Sacrificer, Tactical Trickster, and Chaos Mode.
+* **Fast Classical Search:** Bitboards, transposition tables, Principal Variation Search (PVS), null-move pruning, late move reductions, and Multi-PV (1–10).
+* **Phone-Ready Defaults:** Starts light (`Hash=64`, `Threads=1`) with build scripts for Android.
+
+---
 
 ## Estimated Strength
 
-| Test Setup | Time Control | Score / Rating |
-| --- | --- | --- |
-| Tactix Artist 3.0 vs `SF_2400`–`SF_3190` (100 games) | `5s + 0.05s` | **~2,460 Elo** (± 97) |
-| Tactix Artist 3.0 vs `SF_2600` (2 games) | `30s + 0.5s` | **2.0 / 2** |
-| Tactix Artist 3.0 vs `SF_2800` (2 games) | `30s + 0.5s` | **1.5 / 2** |
+| Test Setup | Time Control | Result / Estimate |
+| :--- | :--- | :--- |
+| vs. SF_2400–SF_3190 (100 games) | 5s + 0.05s | ~2,460 Elo (± 97) |
+| vs. SF_2600 (2 games) | 30s + 0.5s | 2.0 / 2 |
+| vs. SF_2800 (2 games) | 30s + 0.5s | 1.5 / 2 |
 
-> *Ratings are internal `cutechess-cli` estimates measured against Stockfish's `UCI_LimitStrength` scale, not official CCRL or FIDE ratings.SF=Stockfish*
+> **Note:** `SF` = Stockfish. These are internal `cutechess-cli` estimates against Stockfish's `UCI_LimitStrength` scale, not official FIDE or CCRL ratings.
 
 ---
 
 ## How to Use It
 
-Tactix is a **UCI engine**—it doesn't have its own chessboard window. You load it inside any UCI-compatible chess app on your phone or computer.
+Tactix uses the **UCI protocol**—it does not include a chessboard window. Load it into any UCI-compatible chess app on Android or desktop.
 
-### Option 1: Play on Android (DroidFish)
-1. Cross-compile `tactix-artist-arm64` (for most modern phones) or `armv7` using the scripts in `tactix_mobile/` (see `tactix_mobile/MOBILE_DROIDFISH_SETUP.md`).
-2. Copy the compiled `tactix-artist-arm64` file into:
-   ```text
-   Internal Storage/DroidFish/uci/
-(If your phone shows it as a .txt or generic file icon, that's normal—Linux/Android binaries don't have a file extension.)
-3. Open DroidFish → Menu (⋮) → Manage Chess Engines → Select Engine → pick tactix-artist-arm64.
-4. Leave Use NNUE off on mobile for best speed and battery life.
+### 1. Android (DroidFish)
+1. Build `tactix-artist-arm64` (most modern phones) or `armv7` using `tactix_mobile/` (see `tactix_mobile/MOBILE_DROIDFISH_SETUP.md`).
+2. Copy the binary to `Internal Storage/DroidFish/uci/`. *(No file extension is normal; if your phone labels it as a generic or `.txt` file, leave it alone.)*
+3. Open **DroidFish** → **Menu (⋮)** → **Manage Chess Engines** → **Select Engine** → choose `tactix-artist-arm64`.
+4. Leave **Use NNUE** off for better speed and battery life.
 
-Option 2: Play on Desktop (Linux / Codespaces / Chess GUI)
-Build the engine then run tests & benchmark(optional) and Add it to any UCI GUI (Arena, CuteChess, BanksiaGUI, Scid vs. PC, etc.) by pointing the GUI to the compiled tactix executable
+### 2. Desktop (Linux / Codespaces / GUI)
+1. Build the engine (and optionally run tests and benchmarks).
+2. Point any UCI GUI—such as Arena, CuteChess, BanksiaGUI, or Scid vs. PC—to the compiled `tactix` binary.
 
-option 3:Quick Terminal Check (UCI)
-You can also test Tactix directly from the command line:
+### 3. Quick Terminal Check
+Run the compiled `tactix` binary directly in your terminal to send UCI commands (`uci`, `isready`, `go depth 12`) and confirm it responds.
 
-Why is Use NNUE off by default? The current tactix_v2.nnue holds deterministic classical-distilled starter weights and is not yet trained on real games or updated incrementally per move. Keeping it off keeps Tactix faster and sharper, especially on phones.
+---
 
-Contributing & License
-Pull requests, bug reports, game PGNs, and engine-testing results are always welcome!
+## Why Is `Use NNUE` Off by Default?
 
-Tactix is free software licensed under the GNU General Public License v3.0 (GPL-3.0-or-later). Anyone may use, study, modify, and share it—and any modified version you distribute must also remain open-source under GPL-3.0. See LICENSE, NOTICE, and PROVENANCE.md for full details.
+Tactix's core identity is **pure handcrafted evaluation**. The optional `tactix_v2.nnue` file only holds deterministic, classical-distilled starter weights—it is not trained on real games or updated per move. Keeping NNUE off preserves Tactix's handcrafted character, speed, and battery life.
 
-External tools such as Android NDK, cutechess-cli, Stockfish (used strictly as a test opponent), and DroidFish are not included in this repository; see
+---
+
+## Contributing & License
+
+Pull requests, bug reports, PGNs, and test results are welcome.
+
+Licensed under **GPL-3.0-or-later**. You can use, study, modify, and share Tactix, and distributed modifications must stay open-source under GPL-3.0. See `LICENSE`, `NOTICE`, and `PROVENANCE.md` for details.
+
+Third-party tools (Android NDK, `cutechess-cli`, Stockfish as a test opponent, and DroidFish) are not bundled in this repository; see the project docs for setup notes.
