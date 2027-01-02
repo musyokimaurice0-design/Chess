@@ -1,6 +1,5 @@
 # Tactix Chess Engine (Artist 3.0)
 
-[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-00599C.svg)](https://isocpp.org/)
 [![Protocol: UCI](https://img.shields.io/badge/Protocol-UCI-4CAF50.svg)](https://www.w3.org/TR/uci/)
 [![Platform: Linux | Android](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-lightgrey.svg)](tactix_mobile/MOBILE_DROIDFISH_SETUP.md)
@@ -63,6 +62,5 @@ Tactix's core identity is **pure handcrafted evaluation**. The optional `tactix_
 
 Pull requests, bug reports, PGNs, and test results are welcome.
 
-Licensed under **GPL-3.0-or-later**. You can use, study, modify, and share Tactix, and distributed modifications must stay open-source under GPL-3.0. See `LICENSE`, `NOTICE`, and `PROVENANCE.md` for details.
 
 Third-party tools (Android NDK, `cutechess-cli`, Stockfish as a test opponent, and DroidFish) are not bundled in this repository; see the project docs for setup notes.
