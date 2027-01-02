@@ -23,6 +23,6 @@ Authorship & Independence Statement:
   move reductions, static exchange evaluation, and tapered evaluation) are
   widely published classical algorithms in computer chess literature.
 
-See LICENSE for the full GNU GPL v3.0 text, PROVENANCE.md for asset hashes
+See LICENSE for the full GNU AGPL v3.0 text, PROVENANCE.md for asset hashes
 and deterministic initialization records, and THIRD-PARTY-NOTICES.md for
 external build and test tools.
